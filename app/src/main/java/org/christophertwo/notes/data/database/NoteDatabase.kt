@@ -4,18 +4,26 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters // Added import
+import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import org.christophertwo.notes.data.dao.NoteDao
 import org.christophertwo.notes.data.entity.NoteEntity
 
-@Database(entities = [NoteEntity::class], version = 1, exportSchema = true)
-@TypeConverters(Converters::class) // Added this line
+@Database(entities = [NoteEntity::class], version = 2, exportSchema = true)
+@TypeConverters(Converters::class)
 abstract class NoteDatabase : RoomDatabase() {
     abstract val noteDao: NoteDao
 
     companion object {
         @Volatile
         private var INSTANCE: NoteDatabase? = null
+
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE NoteEntity ADD COLUMN contentJson TEXT")
+            }
+        }
 
         fun getDatabase(context: Context): NoteDatabase {
             return INSTANCE ?: synchronized(this) {
@@ -24,6 +32,7 @@ abstract class NoteDatabase : RoomDatabase() {
                     NoteDatabase::class.java,
                     "user_database"
                 )
+                    .addMigrations(MIGRATION_1_2)
                     .fallbackToDestructiveMigration(true)
                     .build()
                 INSTANCE = instance

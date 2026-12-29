@@ -6,7 +6,7 @@ import org.christophertwo.notes.data.dao.NoteDao
 import org.christophertwo.notes.data.entity.NoteEntity
 
 class NoteRepositoryImpl(private val noteDao: NoteDao) : NoteRepository {
-    override suspend fun getNotes(): Flow<List<NoteEntity>> {
+    override fun getNotes(): Flow<List<NoteEntity>> {
         return noteDao.getNotes()
     }
 
@@ -18,11 +18,11 @@ class NoteRepositoryImpl(private val noteDao: NoteDao) : NoteRepository {
         return noteDao.getNoteById(id)
     }
 
-    override suspend fun insertNote(note: NoteEntity) {
-        return noteDao.insertNote(note)
+    override suspend fun insertNote(note: NoteEntity): Int {
+        return noteDao.insertNote(note).toInt()
     }
 
     override suspend fun deleteNote(id: Int) {
-        return noteDao.deleteNoteById(id)
+        noteDao.deleteNoteById(id)
     }
 }

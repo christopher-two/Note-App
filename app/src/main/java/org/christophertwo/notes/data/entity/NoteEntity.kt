@@ -11,13 +11,15 @@ data class NoteEntity(
     val title: String,
     val content: String,
     val timestamp: LocalDate,
+    val contentJson: String? = null,
 ) {
     fun toNote(): Note {
         return Note(
             id = id,
             title = title,
             content = content,
-            date = timestamp
+            date = timestamp,
+            contentJson = contentJson
         )
     }
 }

@@ -7,14 +7,16 @@ data class Note(
     val id: Int,
     val title: String,
     val content: String,
-    val date: LocalDate
+    val date: LocalDate,
+    val contentJson: String? = null
 ) {
     fun toNoteEntity(): NoteEntity {
         return NoteEntity(
             id = id,
             title = title,
             content = content,
-            timestamp = date
+            timestamp = date,
+            contentJson = contentJson
         )
     }
 }

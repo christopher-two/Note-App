@@ -29,7 +29,7 @@ fun Navigation(
         composable(
             route = NavigationRoutes.Note.route + "/{id}",
             arguments = listOf(navArgument("id") {
-                type = NavType.StringType
+                type = NavType.IntType
             })
         ) {
             NoteRoot(viewModel = koinViewModel(), navController = navController)
