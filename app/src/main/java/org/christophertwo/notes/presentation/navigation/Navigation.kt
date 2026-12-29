@@ -6,33 +6,37 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import org.christophertwo.notes.presentation.screens.note.NoteRoot
-import org.christophertwo.notes.presentation.screens.notes.NotesRoot
-import org.christophertwo.notes.utils.NavigationRoutes
+import org.christophertwo.notes.feature.notes.presentation.note.NoteRoute
+import org.christophertwo.notes.feature.notes.presentation.notes.NotesRoute
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun Navigation(
     navController: NavHostController,
-    startDestination: String = NavigationRoutes.Notes.route
+    startDestination: String = NavigationRoutes.NOTES
 ) {
     NavHost(
         navController = navController,
         startDestination = startDestination
     ) {
-        composable(NavigationRoutes.Notes.route) {
-            NotesRoot(
+        composable(NavigationRoutes.NOTES) {
+            NotesRoute(
                 viewModel = koinViewModel(),
                 navController = navController
             )
         }
         composable(
-            route = NavigationRoutes.Note.route + "/{id}",
-            arguments = listOf(navArgument("id") {
-                type = NavType.IntType
-            })
+            route = "${NavigationRoutes.NOTE}/{${NavigationRoutes.NOTE_ID_ARG}}",
+            arguments = listOf(
+                navArgument(NavigationRoutes.NOTE_ID_ARG) {
+                    type = NavType.IntType
+                }
+            )
         ) {
-            NoteRoot(viewModel = koinViewModel(), navController = navController)
+            NoteRoute(
+                viewModel = koinViewModel(),
+                navController = navController
+            )
         }
     }
 }
