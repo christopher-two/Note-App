@@ -22,6 +22,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 - Arquitectura Clean Architecture + MVI organizada por features, con una sola declaración por archivo.
 - Pruebas unitarias para inserción, espaciado y Undo de texto dictado.
 - Documentación del proyecto, licencia MIT, changelog, guía de contribución y política de seguridad.
+- Capturas de pantalla de la aplicación en README y vista previa animada actualizada.
 
 ### Changed
 

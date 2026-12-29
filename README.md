@@ -15,7 +15,21 @@ Aplicación nativa de notas para Android con editor de texto enriquecido, persis
 
 ## Vista previa
 
-![Notes App GIF](docs/app_gif.gif)
+![Vista previa de Notes](docs/app_gif.gif)
+
+### Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/01-notes-list.png" width="250" alt="Listado de notas con búsqueda y filtros por fecha" />
+  <img src="docs/screenshots/02-note-editor.png" width="250" alt="Editor de notas con texto enriquecido, listas, citas, código y tareas" />
+  <img src="docs/screenshots/04-preview.png" width="250" alt="Vista previa en modo lectura" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/03-formatting-sheet.png" width="250" alt="Hoja de formato con estilos, alineación y colores" />
+  <img src="docs/screenshots/05-voice-dictation.png" width="250" alt="Dictado por voz activo con SpeechRecognizer" />
+</p>
+
+> Capturas tomadas en un emulador Android 17 (1080×2400).
 
 ## Características principales
 
